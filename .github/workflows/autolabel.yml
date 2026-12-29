@@ -1,14 +1,8 @@
 name: Auto Label
 
 on:
-  pull_request:
-    # Only following types are handled by the action, but one can default to all as well
-    types: [opened, reopened, synchronize]
   pull_request_target:
-    types: [opened, reopened, synchronize]
-
-permissions:
-  contents: read
+    types: [opened, reopened, synchronize, edited]
 
 jobs:
   auto_label:
@@ -16,4 +10,4 @@ jobs:
       pull-requests: write
     runs-on: ubuntu-latest
     steps:
-      - uses: release-drafter/release-drafter/autolabeler@78d749e63dbab868443d19c6513111801c06ab21
+      - uses: release-drafter/release-drafter/autolabeler@a8c0645c9a394340fc4c35b945a4c5d227fd82da # v8
